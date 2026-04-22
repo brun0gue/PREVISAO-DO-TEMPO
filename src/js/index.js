@@ -16,11 +16,7 @@ async function buscarDadosDaCidade(city) {
 
     const response = await fetch(apiUrl);
 
-    if (dados.error) {
-        alert('Cidade não encontrada. Por favor, verifique o nome e tente novamente.');
-    } else {
-        preencherDadosNaTela(dados, city);
-    }
+    if(response.status !== 200) return;
 
     const dados = response.json()
 
